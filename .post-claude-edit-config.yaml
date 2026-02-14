@@ -1,0 +1,33 @@
+---
+# Post-Claude-Edit Configuration
+# This file defines what checks/commands should run after Claude modifies files
+# Each check has:
+#   - name: A descriptive name for the check
+#   - patterns: List of glob patterns to match file paths
+#   - command: The command to run (use {file} for the file path,
+#     {dir} for parent directory)
+
+checks:
+  # Lint and format Python files with ruff
+  - name: lint-python
+    patterns: ['*.py']
+    command: 'uv run ruff check --fix {file}'
+    enabled: false
+
+  # Format Python files with ruff
+  - name: format-python
+    patterns: ['*.py']
+    command: 'uv run ruff format {file}'
+    enabled: false
+
+  # Type check Python files with ty
+  - name: type-check-python
+    patterns: ['*.py']
+    command: 'uv run ty check {file}'
+    enabled: true
+
+  # Lint frontend files with oxlint
+  - name: lint-frontend
+    patterns: ['frontend/**/*.ts', 'frontend/**/*.tsx']
+    command: 'cd frontend && npx oxlint {file}'
+    enabled: true
